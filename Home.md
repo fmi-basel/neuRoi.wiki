@@ -1,13 +1,28 @@
 Welcome to the neuRoi wiki!
 
-APIs
-map
+### Pre-processing
+
+
+First run preprocess.m for data preprocessing.
+#### Create the experiment data structure from raw data
+Specify meta data of the experiment -- expInfo
+paths for trials
+directory to save
+
+#### Subtract scan pattern
+#### Motion correction within a trial
+Subsample
+Save experiment
+
+
+
+
+### Draw ROIs manually
 import map from file
 
 ROIs
 load ROIs
 save ROIs
-copy and paste ROIs
 
 
 Keyboard short cuts
@@ -25,3 +40,12 @@ shift+drag pan
 = or 2 zoom in
 - or 1 zoom out
 ctrl+1 zoom out to original level
+
+### Compatibility with StarDist
+
+ Then run extract_time_trace.m to draw ROIs manually and extract time traces.
+This work-flow will soon be integrated in a guided procedure in GUI.
+### Trial stack
+Deforming ROIs across trials
+
+### Extracting time traces
