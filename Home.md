@@ -20,17 +20,39 @@ myexp = NrModel('rawDataDir',rawDataDir,...
                 'expInfo',expInfo);
 
 ```
-* `rawDataDir` is the directory that contains the raw image files.
-* `rawFileList` is the list of raw image filenames. Note that this should be a realative path with respect to `rawDataDir`, instead of the abosolute path.
-* `resultDir` is the directory where the analysis results will be stored.
-* `expInfo` is a structure containing metadata of the experiment. The required fields are:
-  * `name` is the name of the experiment
-  * `frameRate` is the frame rate (frames/second) of the image files. For multiplane imaging withe setup A, this should be the total frame rate for all planes. The frame rate for each plane will be `frameRate/nPlane`
-  * `nPlane` is the total number of planes imaged in each trial. For single-plane imaging, nPlane is 1. For multiplane imaging with setupA, this should be the same as the number of planes in fastZ configuration in ScanimageB.
+> * `rawDataDir` is the directory that contains the raw image files.
+> * `rawFileList` is the list of raw image filenames. Each image file corresponds to a trial. Note that these should be realative paths with respect to `rawDataDir`, instead of the abosolute ones.
+> * `resultDir` is the directory where the analysis results will be stored.
+> * `expInfo` is a structure containing metadata of the experiment. The required fields are:
+>   * `name` is the name of the experiment
+>   * `frameRate` is the frame rate (frames/second) of the image files. For multiplane imaging withe setup A, this should be the total frame rate for all planes. The frame rate for each plane will be `frameRate/nPlane`
+>   * `nPlane` is the total number of planes imaged in each trial. For single-plane imaging, nPlane is 1. For multiplane imaging with setupA, this should be the same as the number of planes in fastZ configuration in ScanimageB.
 
 
+### Pre-processing
+There are several options to pre-process the image files before creating ROIs. These include
+* Scan pattern subtraction
+* Rigid motion correction within a trial
+* Rigid motion correction between trials
+* Subsampling
+To pre-process the trials, we can call the function `NrModel.processRawData()` with the corresponding parameters specified.
 
-For multiplane data generated from Friedrich lab setupA, expInfo.nPlane should be set to the number of planes for z-scanning.
+#### Scan pattern subtraction
+For a resonance scanning setup, e.g. setupA, it is recommended to subtract the pattern caused by the scanner. The parameters for scan pattern subtraction are
+
+``` matlab
+subtractScan % If true, do scan pattern subtraction
+noSignalWindow % An 2-element array specifying the range of frames used to compute the scan pattern. This range should ideally contain no signals from the imaged sample and should have the photomultiplier (PMT) not yet switched on.
+% For example [1, 20] will take the range from 1st frame to 20th frame for computing the template in each trial.
+% For a multiplane experiment, we need to divide this range by nPlane. For example for 4-plane imaging, the no-signal frame range is 1 to 20 for all planes. Then the noSignalWindow should be specified as [1, 20/4], since each plane only has 5 no-signal frames.
+```
+
+#### Rigid motion correction within a trial
+#### Rigid motion correction between trials
+#### Subsampling
+Subsample
+Save experiment
+
 
 #### Folder structure of an experiment
 * Raw data folder
@@ -48,15 +70,8 @@ time_trace
 
 
 
-An example script for creating an experiment is demos/create_experiment.m
-
-
 ### Pre-processing
 
-
-Specify meta data of the experiment -- expInfo
-paths for trials
-directory to save
 
 #### Subtract scan pattern
 #### Motion correction within a trial
