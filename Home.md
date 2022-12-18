@@ -45,15 +45,25 @@ subtractScan % If true, do scan pattern subtraction
 noSignalWindow % An 2-element array specifying the range of frames used to compute
 % the scan pattern. This range should ideally contain no signals from the imaged
 % sample and should have the photomultiplier (PMT) not yet switched on.
-% For example [1, 20] will take the range from 1st frame to 20th frame for
-% computing the template in each trial.
+% For example setting noSignalWindow to [1, 20], it will take the range from
+the 1st frame to the 20th frame for computing the template in each trial.
 % For a multiplane experiment, we need to divide this range by nPlane. For example
 % for 4-plane imaging, the no-signal frame range is 1 to 20 for all planes.
 % Then the noSignalWindow should be specified as [1, 20/4], since each plane
 % only has 5 no-signal frames.
 ```
-
 #### Rigid motion correction within a trial
+When the biological sample is not stable during a trial, it is sometimes necessary to correct the motion of sample frame by frame. In neuRoi there is an option to do motion correction by registering each frame to a template frame and translate each frame in x and y accordingly.
+
+Whether to perform motion correction within trial is controlled by the following parameter.
+``` matlab
+motionCorr % If true, do motion correction whithin each trial
+
+```
+Note that this currently only works for single-plane trials, multi-plane is not yet implemented.
+
+
+
 #### Rigid motion correction between trials
 #### Subsampling
 Subsample
