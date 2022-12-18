@@ -24,9 +24,9 @@ myexp = NrModel('rawDataDir',rawDataDir,...
 * `rawFileList` is the list of raw image filenames. Note that this should be a realative path with respect to `rawDataDir`, instead of the abosolute path.
 * `resultDir` is the directory where the analysis results will be stored.
 * `expInfo` is a structure containing metadata of the experiment. The required fields are:
-** `name` is the name of the experiment
-** `frameRate` is the frame rate (frames/second) of the image files. For multiplane imaging withe setup A, this should be the total frame rate for all planes. The frame rate for each plane will be `frameRate/nPlane`
-** `nPlane` is the total number of planes imaged in each trial. For single-plane imaging, nPlane is 1. For multiplane imaging with setupA, this should be the same as the number of planes in fastZ configuration in ScanimageB.
+  * `name` is the name of the experiment
+  * `frameRate` is the frame rate (frames/second) of the image files. For multiplane imaging withe setup A, this should be the total frame rate for all planes. The frame rate for each plane will be `frameRate/nPlane`
+  * `nPlane` is the total number of planes imaged in each trial. For single-plane imaging, nPlane is 1. For multiplane imaging with setupA, this should be the same as the number of planes in fastZ configuration in ScanimageB.
 
 
 
