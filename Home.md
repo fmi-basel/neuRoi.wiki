@@ -33,8 +33,9 @@ myexp = NrModel('rawDataDir',rawDataDir,...
 There are several options to pre-process the image files before creating ROIs. These include
 * Scan pattern subtraction
 * Rigid motion correction within a trial
-* Rigid motion correction between trials
 * Subsampling
+* Compute anatomy
+* Rigid motion correction between trials
 To pre-process the trials, we can call the function `NrModel.processRawData()` with the corresponding parameters specified.
 
 #### Scan pattern subtraction
@@ -61,12 +62,21 @@ motionCorr % If true, do motion correction whithin each trial
 
 ```
 Note that this currently only works for single-plane trials, multi-plane is not yet implemented.
-
-
-
-#### Rigid motion correction between trials
 #### Subsampling
 Subsample
+binParam.trialOption = struct('process',true,'noSignalWindow',[1 4]);
+scan pattern subtraction
+
+binParam.shrinkFactors = [1, 1, 2];
+binParam.depth = 8; % uint8 or uint16 integer depth for the resulting binned image
+
+
+#### Compute anatomy
+
+#### Rigid motion correction between trials
+            addParameter(pa,'computeAnatomy',true);
+
+
 Save experiment
 
 
@@ -133,8 +143,47 @@ Generating Groundtruth for training StarDist
 export maps
 export masks
 
-Generating StarDist predictions
+#### Generating StarDist predictions
 
+Since StarDist can make predictions based on RGB images, we make use of the three RGB channels to contain information of the anatomy, dF/F and local correlation maps.
+
+To generate such an RGB image for a trial, first open the trial by double-clicking the trial entry. Then make sure the required maps in this trial are computed. This can be done either by setting `myexp.mapsAfterLoading = {'response', 'responseMax', 'localCorrelation'};` or by clicking the `add map` buttons manually.
+
+``` matlab
+trial = myexp.getCurrentTrial();
+rgbDir = myexp.getDefaultDir('df_rgb');
+if ~exist(rgbDir, 'dir')
+    mkdir(rgbDir);
+end
+rgbSubdir = myexp.appendPlaneDir(rgbDir, myexp.planeNum);
+if ~exist(rgbSubdir, 'dir')
+    mkdir(rgbSubdir)
+end
+mapTypeList = {'anatomy','response','localCorrelation'};
+mapDataList = trial.getMapDataList(mapTypeList);
+fileName = sprintf('merged_%s.tif',trial.fileBaseName);
+filePath = fullfile(rgbSubdir,fileName);
+imwrite(mapDataList,filePath);
+
+```
+Next, we will use the RGB image as input to the trained StarDist Model to generate prediction of neurons.
+To do this, we need to run stardist_pred/predict_mergedRGB.py in a python environment where StarDist is properly installed.
+
+This is currently not implemented directly in neuRoi in MATLAB, but the following code can print the command to run python with corresponding input parameters.
+
+``` matlab
+maskDir = myexp.getDefaultDir('stardist_mask')
+if ~exist(maskDir,'dir')
+    mkdir(maskDir)
+end
+maskSubdir = myexp.appendPlaneDir(rgbDir, myexp.planeNum);
+if ~exist(maskSubdir,'dir')
+    mkdir(maskSubdir)
+end
+stardistCmd = sprintf('python predict_mergedRGB.py %s %s',...
+                      rgbSubdir, maskSubdir)
+disp(stardistCmd)
+```
 
 Import StarDist prediction as ROIs
 
