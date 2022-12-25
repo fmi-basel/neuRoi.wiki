@@ -185,8 +185,11 @@ stardistCmd = sprintf('python predict_mergedRGB.py %s %s',...
 disp(stardistCmd)
 ```
 
-Import StarDist prediction as ROIs
+#### Import StarDist prediction as ROIs
+After generating the ROI mask with StarDist, we can import it into neuRoi and modify the ROIs manually.
+To import the ROIs, open the trial by double-clicking the corresponding trial name. In the trial window, click File menu > Import ROIs from mask. The choose the TIF file of the mask image, click Okay. The ROIs should be imported into the current trial.
 
+After modifying the ROIs, click File menu > Save ROis, to save the ROIs in the neuRoi format.
 
 ### Trial stack
 ### Deforming ROIs across trials
