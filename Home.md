@@ -192,7 +192,53 @@ To import the ROIs, open the trial by double-clicking the corresponding trial na
 After modifying the ROIs, click File menu > Save ROis, to save the ROIs in the neuRoi format.
 
 ### Trial stack
-### Deforming ROIs across trials
+For an experiment with multiple trials, if the sample has deformation across trials, it is necessary to morph the ROI map to each trial, to correct for the deformation.
+
+#### Select trials for processing
+Although an experiment contains many trials, we may need to select a subset of trials for processing. For this purpose, we can use the `selectedFileIdx` property of `NrModel`.
+For example, the following code will allow us process only trial01 and trial03, instead of all 3 trials in the experiment.
+
+``` matlab
+rawFileList = {'trial01.tif', 'trial02.tif', 'trial03.tif'};
+expInfo = struct('frameRate', 30, 'nPlane', 1);
+myexp = NrModel('rawDataDir', '/path/to/raw_data/',...
+'rawFileList', rawFileList,...
+'resultDir', '/path/to/result/',...
+'expInfo', expInfo);
+myexp.selectedFileIdx = [1, 2];
+```
+
+This selection will apply for getting a trial stack and extract time traces.
+
+> ** Notes for setup A users **
+> For setup A users who does the odor stimulation experiment, there is a function in neuRoi that helps to sort the trials according to odor conditions. We can then based on the sorted table of trials, decide which trials to keep for further analysis.
+> ``` matlab
+> %% Get trial table
+> % This step is to sort the raw data files according to odor conditions
+> myexp.arrangeTrialTable();
+> disp(myexp.trialTable)
+> %% Remove the trials that you do not want to include in further analysis
+> % Note that this step only removes the trials in the trial table.
+> % It does not affect the rawFileList of the experiment
+> removeIdx = [11, 12];
+>
+> if length(removeIdx)
+>     myexp.removeTrialFromTable(removeIdx);
+>     myexp.trialTable.trialNum = [];
+>     myexp.trialTable = batch.addTrialNum(myexp.trialTable);
+> end
+> disp(myexp.trialTable)
+>
+> %% After having a trial table with all trials we want to keep,
+> % select the corresponding trials in the experiment
+> myexp.selectedFileIdx = myexp.trialTable.fileIdx;
+>
+> ```
+
+#### Rigid alignment of Trials
+
+
+#### Deforming ROIs across trials
 
 ### Extracting time traces
  Then run extract_time_trace.m to draw ROIs manually and extract time traces.
