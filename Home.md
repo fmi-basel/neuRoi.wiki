@@ -195,22 +195,29 @@ After modifying the ROIs, click File menu > Save ROis, to save the ROIs in the n
 For an experiment with multiple trials, if the sample has deformation across trials, it is necessary to morph the ROI map to each trial, to correct for the deformation.
 
 #### Select trials for processing
-Although an experiment contains many trials, we may need to select a subset of trials for processing. For this purpose, we can use the `selectedFileIdx` property of `NrModel`.
+Although an experiment contains many trials, we may need to select a subset of trials for processing. For this purpose, we can use the `selectedFileIdx` property of `NrModel`. Note that currently selecting trials is only possible programmatically. A GUI button for this will be introduced in the future version.
+
 For example, the following code will allow us process only trial01 and trial03, instead of all 3 trials in the experiment.
 
 ``` matlab
+% Creating an experiment
 rawFileList = {'trial01.tif', 'trial02.tif', 'trial03.tif'};
 expInfo = struct('frameRate', 30, 'nPlane', 1);
 myexp = NrModel('rawDataDir', '/path/to/raw_data/',...
 'rawFileList', rawFileList,...
 'resultDir', '/path/to/result/',...
 'expInfo', expInfo);
+
+% Select trials
+% The numbers in the list correspond to the indices of
+% the selected trials in myexp.rawFileList
 myexp.selectedFileIdx = [1, 2];
 ```
+If `myexp.selectedFileIdx` is not set, by default all trials are selected.
 
-This selection will apply for getting a trial stack and extract time traces.
+The selection of trials will apply for getting a trial stack and extract time traces.
 
-> ** Notes for setup A users **
+> **Notes for setup A users**
 > For setup A users who does the odor stimulation experiment, there is a function in neuRoi that helps to sort the trials according to odor conditions. We can then based on the sorted table of trials, decide which trials to keep for further analysis.
 > ``` matlab
 > %% Get trial table
@@ -236,9 +243,42 @@ This selection will apply for getting a trial stack and extract time traces.
 > ```
 
 #### Rigid alignment of Trials
+TODO rigid alignment without Bunwarpj
+
+**Important** If you are using the Bunwarpj feature to deform ROIs across trials, the rigid alignment will be performed automatically. It is recommended to not do rigid alignment outside Bunwarpj, or at least set `myexp.alignTrials = false` to avoid both shifting the trial movie and transforming the ROIs.
+
+This confusing issue will be improved in the future version.
+
+#### Transforming ROIs across trials (Bunwarpj)
+Under many experimental conditions, the brain sample has non-linear deformation across trials. Hence it is necessary to transform the ROIs according to the deformations across each trials.
+
+The Bunwarpj feature make use of the [bUnwarpJ](https://imagej.net/plugins/bunwarpj/) for computing the transformations based on anatomy images of trials. Therefore, we need to have Fiji and bUnwarpJ installed.
+
+Then we need to set the paths in neuRoi that points to the bUnwarpJ plugin. To do this, open neuRoi/+Buwnarpj/getImageJPaths.m and modify the imagejPaths variable according to the location where Fiji and bUnwarpJ is installed.
+
+Before starting the Bunwarpj feature, we may want to select only a subset of trials to compute the transformation. To do this, please refer to [Select trials for processing](#### Select trials for processing).
+
+Now we can start the Bunwarpj feature. First, go to the Non-rigid inter trial registration panel in neuRoi main GUI. In the text box, type in the transformation name. This is the name of the subfolder where the computed transformation is stored. Next, select the reference trial in the drop down menu. This will the template trial that other trials are aligned to. If the contrast of the anatomy images is not good, you could choose contrast enhancement method, CLAHE or Histogram equalization to enhance the contrast before computing the transformation.
+
+Then click "Calculate Bunwarpj". NeuRoi will start to compute the transformations.
+
+TODO apply transformation before inspection
+
+After the computation finishes, select the transformation name in the drop down menu and click "Inspect tirals". A trial stack GUI will pop up and we could inspect and edit the ROIs in the stack of trials.
+
+#### Editing ROIs in the trial stack
+add ROIs to an individual trial
+
+add ROIs to the stack with transformation
+
+move ROIs in an individual trial
+
+delete ROIs in an individual trial
+
+delete ROIs in the stack
 
 
-#### Deforming ROIs across trials
+
 
 ### Extracting time traces
  Then run extract_time_trace.m to draw ROIs manually and extract time traces.
