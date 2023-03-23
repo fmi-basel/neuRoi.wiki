@@ -1,6 +1,6 @@
 **Overview**
 
-*[Overview](https://github.com/fmi-basel/neuRoi/wiki)
+* [Overview](https://github.com/fmi-basel/neuRoi/wiki)
 
 **User Manual**
 * [Creating an Experiment](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Create-an-Experiment)
@@ -13,4 +13,4 @@
 * [Extracting Time Traces]: (https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Extracting-time-traces)
 
 **Documentation For Developers**
-*[split this further](https://github.com/fmi-basel/neuRoi/wiki/for_developer)
+* [split this further](https://github.com/fmi-basel/neuRoi/wiki/for_developer)
