@@ -4,7 +4,7 @@
 
 **User Manual**
 * [Creating an Experiment](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Create-an-Experiment)
-* [Setup specific ](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Customizing-for-experiment-setups)
+* [Setup Specific Settings](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Customizing-for-experiment-setups)
 * [Preprocessing Options](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Image-Preprocessing)
 * [Manual ROIing](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Drawing-or-Correcting-ROIs-Manually)
 * [ROIing wih Stardist](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Compatibility-with-StarDist)
