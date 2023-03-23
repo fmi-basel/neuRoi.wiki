@@ -1,6 +1,15 @@
-open experiment
+Open a preconfigured  experiment
+```
+% load the experiment configuration as NrModel object
+foo = load(<path_to_experiment_mat>);
+myexp = foo.self;
 
-## Create List of ROI maps
+% Open neuRoi GUI
+myexp.planeNum = 3; % the plane number to open a trial, can also be modified in the GUI later
+mycon = NrController(myexp);
+```
+
+## Create a List of ROI maps to extract te time traces
 ```
 myexp.alignToTemplate = false; % If you use BUnwarpJ, set alignToTemplate to false, as it is currently incompatible with the rigid alignment
 myexp.trialOptionRaw = struct('process',true,...
