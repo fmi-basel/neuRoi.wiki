@@ -1,7 +1,6 @@
 # Manual ROI Drawing & Correction
 Open a preconfigured  experiment
 ```
-
 % load the experiment configuration as NrModel object
 foo = load(<path_to_experiment_mat>);
 myexp = foo.self;
