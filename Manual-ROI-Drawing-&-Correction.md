@@ -1,4 +1,4 @@
-# Draw ROIs manually
+# Manual ROI Drawing & Correction
 Open a preconfigured  experiment
 ```
 
@@ -11,15 +11,12 @@ myexp.planeNum = 3; % the plane number to open a trial, can also be modified in 
 mycon = NrController(myexp);
 ```
 
-* Open a trial
-open a trial by double click on the trial name in the neuRoi main GUI.
+Open a trial: open a trial by double click on the trial name in the neuRoi main GUI.
 
-* maps
-anatomy
-dF/F map
-maximum dF/F map
-local correlation map
+maps: anatomy, dF/F map, maximum dF/F map, local correlation map
 import additional maps
+
+# Keyboard & Mouse Commands
 * Switching between maps
 To switch between maps, press 'q', 'w', 'e', each key corresponds to a map in tab 1, 2 or 3. You can also switch between maps by clicking the buttons with 1, 2, 3 etc. above the map.
 
