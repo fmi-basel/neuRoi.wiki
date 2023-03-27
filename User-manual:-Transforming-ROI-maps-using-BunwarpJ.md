@@ -2,7 +2,7 @@
 
 Under many experimental conditions, the brain sample has non-linear deformation across trials. Hence it is necessary to transform the ROIs according to the deformations across each trial.
 
-The Bunwarpj feature makes use of the [bUnwarpJ](https://imagej.net/plugins/bunwarpj/) for computing the transformations based on anatomy images of trials. Therefore, we need to have Fiji and bUnwarpJ installed, and the search path of their executables needs to be exposed to NeuROI via a config (modify the [example config](https://github.com/fmi-basel/neuRoi/blob/master/example_config.ini) according to your setup).
+The Bunwarpj feature makes use of the [bUnwarpJ](https://imagej.net/plugins/bunwarpj/) for computing the transformations based on anatomy images of trials. Therefore, we need to have Fiji and bUnwarpJ installed, and the search path of their executables needs to be exposed to NeuROI via a config: Adjust the Path setting in the [example config](https://github.com/fmi-basel/neuRoi/blob/master/example_config.ini) according to your setup) and save it as config.ini in the same folder.
 
 Before starting the Bunwarpj feature, we may want to select only a subset of trials to compute the transformation. To do this, please refer to [Select trials for processing](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Trial-stack#select-trials-for-processing).
 
