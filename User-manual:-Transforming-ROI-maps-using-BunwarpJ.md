@@ -4,7 +4,7 @@ Under many experimental conditions, the brain sample has non-linear deformation 
 
 The Bunwarpj feature makes use of the [bUnwarpJ](https://imagej.net/plugins/bunwarpj/) for computing the transformations based on anatomy images of trials. Therefore, we need to have Fiji and bUnwarpJ installed, and the search path of their executables needs to be exposed to NeuROI via a config (modify the [example config](https://github.com/fmi-basel/neuRoi/blob/master/example_config.ini) according to your setup).
 
-Before starting the Bunwarpj feature, we may want to select only a subset of trials to compute the transformation. To do this, please refer to [Select trials for processing](#### Select trials for processing).
+Before starting the Bunwarpj feature, we may want to select only a subset of trials to compute the transformation. To do this, please refer to [Select trials for processing](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Trial-stack#select-trials-for-processing).
 
 ## Run BunwarpJ
 
@@ -40,6 +40,6 @@ The same commands as described in [Keyboard & Mouse Commands](https://github.com
 Save updates to the ROImap by pressing the "Save rois" at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
 
 # Export ROI maps
-For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored (-> fullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>)). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored -> clearfullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>). The subfolder contains a mat file for each trial storing the corresponding roiArray.
+For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI.
 
 
