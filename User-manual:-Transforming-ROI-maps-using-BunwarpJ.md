@@ -12,7 +12,7 @@ Now we can start the Bunwarpj feature. First, go to the Non-rigid inter trial re
 
 ## BunwarpJ parameters
 
-![image](https://user-images.githubusercontent.com/15244500/227893334-91a5d2f0-b9fd-4482-9ed0-cd6dcd2a2056.png)
+![BunwarbJDoc_edited](https://user-images.githubusercontent.com/15244500/227936865-f4ac6fc9-63f6-47e0-9be4-5fdf31c8d7d6.png)
 
 The GUI allows modifying different preprocessing settings and parameters for the BunwarpJ transformation:
 
