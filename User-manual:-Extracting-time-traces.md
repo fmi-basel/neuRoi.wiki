@@ -1,4 +1,4 @@
-Open a preconfigured  experiment
+## Open a preconfigured  experiment
 ```
 % load the experiment configuration as NrModel object
 foo = load(<path_to_experiment_mat>);
@@ -9,7 +9,9 @@ myexp.planeNum = 3; % the plane number to open a trial, can also be modified in 
 mycon = NrController(myexp);
 ```
 
-## Create a List of ROI maps to extract te time traces
+## Create a List of ROI maps to Extract Time Traces
+If BunwarpJ has been used the transormed ROI maps need to be [exported](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Transforming-ROI-maps-using-BunwarpJ#export-roi-maps) for individual trials first.
+
 ```
 myexp.alignToTemplate = false; % If you use BUnwarpJ, set alignToTemplate to false, as it is currently incompatible with the rigid alignment
 myexp.trialOptionRaw = struct('process',true,...
@@ -33,6 +35,7 @@ disp(roiFileList)
 ```
 
 ## Extract & Store Time Traces 
+Following command will extract time traces for all ROIs and all trials for a given plane. It will store the results in a subfolder of your NeuROI experiment, i.e. myexp.resultDir, 'time_trace', <'planexx'>. For each trial a mat file is saved containing a struct with 4 fields: timeTraceMat (matrix, nROIs × nTimeframes), roiArray (RoiFreehand, 1×nROIs), roiFilePath (string, path to ROI mask used for time trace extraction) and rawFilePath (string, path to raw data used for time trace extraction).
 ```
 plotTrace = true;
 myexp.extractTimeTraceBatch(fileIdxList, ...
