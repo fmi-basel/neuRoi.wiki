@@ -5,7 +5,7 @@ foo = load(<path_to_experiment_mat>);
 myexp = foo.self;
 
 % Open neuRoi GUI
-myexp.planeNum = 3; % the plane number to open a trial, can also be modified in the GUI later
+myexp.planeNum = 3; % the plane number to open a trial
 mycon = NrController(myexp);
 ```
 
