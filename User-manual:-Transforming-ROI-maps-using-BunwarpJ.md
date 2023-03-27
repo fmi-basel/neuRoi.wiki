@@ -44,6 +44,6 @@ The same commands as described in [Keyboard & Mouse Commands](https://github.com
 Save updates to the ROImap by pressing the "Save rois" at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
 
 # Export ROI maps
-For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI.
+For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <'transformationName'>). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI.
 
 
