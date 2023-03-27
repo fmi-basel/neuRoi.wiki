@@ -11,6 +11,7 @@ Before starting the Bunwarpj feature, we may want to select only a subset of tri
 Now we can start the Bunwarpj feature. First, go to the Non-rigid inter trial registration panel in neuRoi main GUI. In the text box, type in the transformation name. This is the name of the subfolder where the computed transformation is stored. Next, select the reference trial in the drop-down menu. Adjust the ROI identifier if needed. This will be the template trial that other trials are aligned to. If the contrast of the anatomy images is not good, you could choose contrast enhancement method, CLAHE or Histogram equalization to enhance the contrast before computing the transformation. Then click "Calculate Bunwarpj". NeuRoi will start to compute the transformations.
 
 ## BunwarpJ parameters
+![image](https://user-images.githubusercontent.com/15244500/227893334-91a5d2f0-b9fd-4482-9ed0-cd6dcd2a2056.png)
 
 The GUI allows modifying different preprocessing settings and parameters for the BunwarpJ transformation:
 
@@ -26,6 +27,7 @@ Using CLAHE generally helps even if the anatomy images have used CLAHE already (
 ## Inspect and Edit ROIs in the trial stack
 
 After the computation finishes, select the transformation name in the drop-down menu and click "Inspect trials". A trial stack GUI will pop up. To modify ROIs, enable the checkbox "movable ROIs" at the top of the GUI. Browsing through the trials will be faster if this checkbox is disabled.
+![image](https://user-images.githubusercontent.com/15244500/227893126-52434174-0f0e-4ac7-8c96-8f3d936c107e.png)
 
 BunwarpJ GUI allows a subset of ROI edits:
 
@@ -40,6 +42,6 @@ The same commands as described in [Keyboard & Mouse Commands](https://github.com
 Save updates to the ROImap by pressing the "Save rois" at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
 
 # Export ROI maps
-For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the XXX GUI.
+For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <transformationName>). The subfolder contains a mat file for each trial storing the corresponding roiArray.For downstream usage of the transformed ROI maps export the ROIs: press the "Export rois" button in the trial stack GUI.
 
 
