@@ -16,16 +16,17 @@ Now we can start the Bunwarpj feature. First, go to the Non-rigid inter trial re
 
 The GUI allows modifying different preprocessing settings and parameters for the BunwarpJ transformation:
 
-* SIFT: add description
+* SIFT: automated landmark calculation
 * Histogram equal.: apply histogram equalisation before calculation of BunwarbJ transformation
 * CLAHE: apply CLAHE before calculation of BunwarbJ transformation. Some [CLAHE parameters](https://ch.mathworks.com/help/images/ref/adapthisteq.html) can be adjusted through the settings button next to the checkbox menu.
 * TransformationGridStart/TransformationGridEnd: TODO
 
 ### Recommendations:
 
-Using CLAHE generally helps even if the anatomy images have used CLAHE already (without second CLAHE weird distortions have been observed for trials distant in time to the reference trial. This worked even better than using histogram equalization.
+Using CLAHE generally helps even if the anatomy images have used CLAHE already (without second CLAHE weird distortions have been observed for trials distant in time to the reference trial). This worked even better than using histogram equalization.
 
 ## Inspect and Edit ROIs in the trial stack
+![BunwarbJDoc_parameterdisplay_edited](https://user-images.githubusercontent.com/15244500/232594256-18d6e04a-96d5-4d00-9e74-004de673c226.png)
 
 After the computation finishes, select the transformation name in the drop-down menu and click "Inspect trials". A trial stack GUI will pop up. To modify ROIs, enable the checkbox "movable ROIs" at the top of the GUI. Browsing through the trials will be faster if this checkbox is disabled.
 
