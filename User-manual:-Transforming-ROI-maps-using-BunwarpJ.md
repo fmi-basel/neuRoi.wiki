@@ -34,13 +34,11 @@ After the computation finishes, select the transformation name in the drop-down 
 
 BunwarpJ GUI allows a subset of ROI edits:
 
-* addition ROIs to an individual trial
-* addition ROIs to the stack with transformation
 * movement ROIs in an individual trial
 * deletion of ROIs in an individual trial
 * deletion of ROIs in the stack
 
-The same commands as described in [Keyboard & Mouse Commands](https://github.com/fmi-basel/neuRoi/wiki/Drawing-or-Correcting-ROIs-Manually) apply.
+The same commands as described in [Keyboard & Mouse Commands](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Drawing-or-Correcting-ROIs-Manually) apply.
 
 Save updates to the ROImap by pressing the "Save rois" at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
 
