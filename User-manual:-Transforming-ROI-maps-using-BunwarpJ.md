@@ -25,9 +25,9 @@ The GUI allows modifying different preprocessing settings and parameters for the
 
 Using CLAHE generally helps even if the anatomy images have used CLAHE already (without second CLAHE weird distortions have been observed for trials distant in time to the reference trial). This worked even better than using histogram equalization.
 
-## Inspect and Edit ROIs in the trial stack
 ![BunwarbJDoc_parameterdisplay_edited](https://user-images.githubusercontent.com/15244500/232594256-18d6e04a-96d5-4d00-9e74-004de673c226.png)
 
+## Inspect and Edit ROIs in the trial stack
 After the computation finishes, select the transformation name in the drop-down menu and click "Inspect trials". A trial stack GUI will pop up. To modify ROIs, enable the checkbox "movable ROIs" at the top of the GUI. Browsing through the trials will be faster if this checkbox is disabled.
 
 ![image](https://user-images.githubusercontent.com/15244500/227893126-52434174-0f0e-4ac7-8c96-8f3d936c107e.png)
@@ -40,7 +40,7 @@ BunwarpJ GUI allows a subset of ROI edits:
 
 The same commands as described in [Keyboard & Mouse Commands](https://github.com/fmi-basel/neuRoi/wiki/User-manual:-Drawing-or-Correcting-ROIs-Manually) apply.
 
-Save updates to the ROImap by pressing the "Save rois" at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
+Save updates to the ROImap by pressing the "Save rois" button at the left of the GUI. This will store the updated ROI map in a mat file without overwriting the original ROI map computed by BunwarbJ. When inspecting ROI maps in another session after clicking "Inspect trials", a prompt will allow you to load the original or the updated ROI map.
 
 # Export ROI maps
 For downstream usage of the transformed ROI maps export the ROIs, press the "Export rois" button in the trial stack GUI. This will create a subfolder labelled with the currently loaded transformation name in the folder in which the reference trial is stored, i.e. ~ fullfile(myexp.resultDir, 'roi', <'planexx'>, <'transformationName'>). The subfolder contains a mat file for each trial storing the corresponding roiArray.
