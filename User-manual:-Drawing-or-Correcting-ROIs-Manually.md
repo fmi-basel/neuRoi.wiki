@@ -48,6 +48,10 @@ A window will pop up asking whether you would like to merge the ROIs with the cu
 
 Note that if you choose 'merge', the ROI IDs of the newly loaded file will change in order to preserve the uniqueness of the ROI IDs in the trial.
 
+* ROIs grouping
+Rename current ROI group: Ctrl+o.
+Assign ROI to current group: Hold Shift key and click the ROI to be assigned.
+
 
 * Save ROIs
 To save the ROIs in the current trial, go to File > Save ROIs. Select a file path and click 'save'.
