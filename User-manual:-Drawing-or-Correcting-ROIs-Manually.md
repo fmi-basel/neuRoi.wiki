@@ -52,6 +52,9 @@ Note that if you choose 'merge', the ROI IDs of the newly loaded file will chang
 Rename current ROI group: Ctrl+o.
 Assign ROI to current group: Hold Shift key and click the ROI to be assigned.
 
+Select multiple ROIs by drawing a region: key b
+Assgin selected ROIs to current group: key n
+
 
 * Save ROIs
 To save the ROIs in the current trial, go to File > Save ROIs. Select a file path and click 'save'.
